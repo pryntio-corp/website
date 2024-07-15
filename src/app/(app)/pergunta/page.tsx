@@ -1,9 +1,38 @@
+'use client'
+
 import { DataTable } from "@/components/molecules/data-table";
 import { IPerguntas } from "@/types/perguntas";
 import { ColumnDef } from "@tanstack/react-table";
 
-async function getData(): Promise<IPerguntas[]> {
-  return [
+const columns: ColumnDef<IPerguntas>[] = [
+  {
+    accessorKey: "id",
+    header: "ID",
+  },
+  {
+    accessorKey: "identificador",
+    header: "Identificador",
+  },
+  {
+    accessorKey: "titulo",
+    header: "Titulo",
+  },
+  {
+    accessorKey: "pergunta_tipo",
+    header: "Tipo Pergunta",
+  },
+  {
+    accessorKey: "obrigatoria",
+    header: "Obrigatória",
+  },
+  {
+    accessorKey: "instrucao",
+    header: "Instrução",
+  },
+]
+
+export default function PerguntaPage() {
+  const data: IPerguntas[] = [
     {
       id: "f35ed52a",
       identificador: 'P3',
@@ -60,37 +89,6 @@ async function getData(): Promise<IPerguntas[]> {
       rodizio_alternativa: false
     },
   ]
-}
-
-export const columns: ColumnDef<IPerguntas>[] = [
-  {
-    accessorKey: "id",
-    header: "ID",
-  },
-  {
-    accessorKey: "identificador",
-    header: "Identificador",
-  },
-  {
-    accessorKey: "titulo",
-    header: "Titulo",
-  },
-  {
-    accessorKey: "pergunta_tipo",
-    header: "Tipo Pergunta",
-  },
-  {
-    accessorKey: "obrigatoria",
-    header: "Obrigatória",
-  },
-  {
-    accessorKey: "instrucao",
-    header: "Instrução",
-  },
-]
-
-export default async function PerguntaPage() {
-  const data = await getData()
 
   return (
     <div className="">

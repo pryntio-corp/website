@@ -17,8 +17,8 @@ export default function AppLayout({children}: Readonly<{children:ReactNode}>) {
           <nav>
             <ul className="flex flex-col p-2">
               <Button asChild variant='ghost'><Link className="hover:text-primary-foreground" href='/home'>Home</Link></Button>
-              <Button asChild variant='ghost'><Link className="hover:text-primary-foreground" href='#'>Pesquisas</Link></Button>
-              <Button asChild variant='ghost'><Link className="hover:text-primary-foreground" href='#'>Questionarios</Link></Button>
+              <Button asChild variant='ghost'><Link className="hover:text-primary-foreground" href='/pesquisa'>Pesquisas</Link></Button>
+              <Button asChild variant='ghost'><Link className="hover:text-primary-foreground" href='/questionario'>Questionarios</Link></Button>
               <Button asChild variant='ghost'><Link className="hover:text-primary-foreground" href='/pergunta'>Perguntas</Link></Button>
               <Button asChild variant='ghost'><Link className="hover:text-primary-foreground" href='/usuario'>Usuários</Link></Button>
               <Button asChild variant='ghost'><Link className="hover:text-primary-foreground" href='/gestor'>Gestores</Link></Button>

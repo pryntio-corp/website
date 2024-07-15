@@ -1,11 +1,30 @@
+'use client'
+
 import { DataTable } from "@/components/molecules/data-table";
 import { IUsuario } from "@/types/usuario";
 import { ColumnDef } from "@tanstack/react-table";
 
-export const revalidate = 1500
+const columns: ColumnDef<IUsuario>[] = [
+  {
+    accessorKey: "id",
+    header: "ID",
+  },
+  {
+    accessorKey: "nome",
+    header: "Nome",
+  },
+  {
+    accessorKey: "email",
+    header: "Email",
+  },
+  {
+    accessorKey: "telefone",
+    header: "Telefone",
+  },
+]
 
-async function getData(): Promise<IUsuario[]> {
-  return [
+export default function UsuarioPage() {
+   const data: IUsuario[] = [
     {
       id: "f35ed52a",
       nome: 'Usuario Mocado',
@@ -37,29 +56,6 @@ async function getData(): Promise<IUsuario[]> {
       telefone: "(11) 99999-9999",
     },
   ]
-}
-
-export const columns: ColumnDef<IUsuario>[] = [
-  {
-    accessorKey: "id",
-    header: "ID",
-  },
-  {
-    accessorKey: "nome",
-    header: "Nome",
-  },
-  {
-    accessorKey: "email",
-    header: "Email",
-  },
-  {
-    accessorKey: "telefone",
-    header: "Telefone",
-  },
-]
-
-export default async function UsuarioPage() {
-   const data = await getData()
 
   return (
     <div className="">

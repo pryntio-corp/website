@@ -17,7 +17,7 @@ import {
   ChartTooltipContent,
 } from "@/components/ui/chart"
 
-export const description = "An interactive bar chart"
+const description = "An interactive bar chart"
 
 const chartData = [
   { date: "2024-04-01", desktop: 222, mobile: 150 },
@@ -166,7 +166,7 @@ const chartConfig = {
   },
 } satisfies ChartConfig
 
-export function Component({data}:any) {
+function Component({data}:any) {
   const [activeChart, setActiveChart] =
     React.useState<keyof typeof chartConfig>("desktop")
 

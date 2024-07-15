@@ -1,4 +1,9 @@
 /** @type {import('next').NextConfig} */
-const nextConfig = {};
+const nextConfig = {
+  skipTrailingSlashRedirect: true,
+  trailingSlash: true,
+  output: 'export',
+  distDir: 'build'
+};
 
 export default nextConfig;
