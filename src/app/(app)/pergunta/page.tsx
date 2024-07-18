@@ -3,6 +3,7 @@
 import { DataTable } from "@/components/molecules/data-table";
 import { IPerguntas } from "@/types/perguntas";
 import { ColumnDef } from "@tanstack/react-table";
+import { useEffect, useState } from "react";
 
 const columns: ColumnDef<IPerguntas>[] = [
   {
@@ -18,12 +19,17 @@ const columns: ColumnDef<IPerguntas>[] = [
     header: "Titulo",
   },
   {
-    accessorKey: "pergunta_tipo",
+    accessorKey: "tbPerguntaTipo.descricao",
     header: "Tipo Pergunta",
   },
   {
     accessorKey: "obrigatoria",
     header: "Obrigatória",
+    cell: ({row}) => {
+      const value = row.getValue('obrigatoria')
+
+      return <div>{value == 1 ? 'Sim' : 'Não'}</div>
+    }
   },
   {
     accessorKey: "instrucao",
@@ -32,63 +38,21 @@ const columns: ColumnDef<IPerguntas>[] = [
 ]
 
 export default function PerguntaPage() {
-  const data: IPerguntas[] = [
-    {
-      id: "f35ed52a",
-      identificador: 'P3',
-      titulo: "Como anda o governo XPTO?",
-      obrigatoria: false,
-      pergunta_tipo: 'SELECAO SIMPLES',
-      pergunta_opcao: [
-        {
-          id: "62",
-          identificador: "1",
-          opcao: "Caminho Certo",
-          posicao: 1,
-          opcao_aberta: 0
-        },
-        {
-          id: "62",
-          identificador: "1",
-          opcao: "Caminho Errado",
-          posicao: 1,
-          opcao_aberta: 0
-        },
-      ],
-      rodizio_alternativa: false
-    },
-    {
-      id: "b3a59ed2",
-      identificador: 'P4',
-      titulo: "Como avalia o prefeito XPTO?",
-      obrigatoria: true,
-      pergunta_tipo: 'SELECAO SIMPLES',
-      pergunta_opcao: [
-        {
-          id: "62",
-          identificador: "1",
-          opcao: "Caminho Certo",
-          posicao: 1,
-          opcao_aberta: 0
-        },
-        {
-          id: "63",
-          identificador: "2",
-          opcao: "Caminho Errado",
-          posicao: 1,
-          opcao_aberta: 0
-        },
-        {
-          id: "64",
-          identificador: "99",
-          opcao: "NS/NR",
-          posicao: 1,
-          opcao_aberta: 0
-        }
-      ],
-      rodizio_alternativa: false
-    },
-  ]
+
+  const [data, setData] = useState<IPerguntas[]>([])
+
+  useEffect(() => {
+    fetch(`http://187.87.138.73:3000/perguntas?gestor=1&pagina=1&limite=10&ordenacao=id&direcao=asc`, {
+      method: 'GET',
+      headers: {
+        'token': 'AHS&%6543GjksmI'
+      },
+    })
+    .then(res => res.json())
+    .then((response) => {
+      setData(response.data)
+    })
+  }, [])
 
   return (
     <div className="">
