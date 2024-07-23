@@ -35,7 +35,7 @@ export default function QuestionarioPage() {
   const [data, setData] = useState<IQuestionario[]>([])
 
   useEffect(() => {
-    fetch(`http://187.87.138.73:3000/questionarios?gestor=1&pagina=1&limite=10&ordenacao=id&direcao=asc`, {
+    fetch(`http://187.87.138.73:3000/questionarios?gestor=1&pagina=1&limite=100&ordenacao=id&direcao=asc`, {
       method: 'GET',
       headers: {
         'token': 'AHS&%6543GjksmI'

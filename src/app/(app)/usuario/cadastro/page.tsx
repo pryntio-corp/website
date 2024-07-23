@@ -1,33 +1,255 @@
 'use client'
 
+import { DatePicker } from "@/components/molecules/datepicker";
 import { Button } from "@/components/ui/button";
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { useToast } from "@/components/ui/use-toast";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
+import { useForm } from "react-hook-form";
+
+import { z } from "zod";
+
+const formSchema = z.object({
+  id: z.string().optional(),
+  nome: z.string({required_error: 'Nome obrigatório'}),
+  email: z.string({required_error: 'Email obrigatório'}).email({message: 'Email inválido'}),
+  celular: z.string().default(''),
+  data_nascimento: z.string().default(''),
+  religiao: z.string().default(''),
+  sexo: z.string().max(1).default(''),
+  perfil: z.string().default('A'),
+  email_gestor: z.string().default('')
+})
+
+type IUsuario = z.infer<typeof formSchema>
 
 export default function UsuarioCadastroPage() {
+  const route = useRouter()
+  const {toast} = useToast()
+
+  const form = useForm<IUsuario>({
+    resolver: zodResolver(formSchema)
+  })
+
+  const onSubmit = async (ev: IUsuario) => {
+
+    console.log('usuario', ev)
+
+    await fetch('http://187.87.138.73:3000/usuario', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'token': 'AHS&%6543GjksmI'
+      },
+      body: JSON.stringify({
+        nome: ev.nome,
+        email: ev.email,
+        celular: ev.celular,
+        data_nascimento: ev.data_nascimento,
+        sexo: ev.sexo,
+        perfil: ev.perfil,
+        religiao: ev.religiao,
+        email_gestor: ev.email_gestor,
+      }
+    )
+    })
+    .then((response) => {
+      if (response.status === 200) route.back()
+      return response.json()
+    })
+    .then(res => {
+      toast({
+        description: "Usuário cadastrado com sucesso!!",
+        variant: 'default'
+      })
+    })
+    .catch(err => {
+      console.log('Erro Usuário', err)
+      toast({
+        title: 'Ops! Houve um erro...',
+        description: "Erro ao salvar o usuário!",
+        variant: 'destructive'
+      })
+    })
+  }
+
+  useEffect(() => {
+    const value = localStorage.getItem('@ds:email_gestor')
+
+    if (value) form.setValue('email_gestor', value)
+  }, [])
 
   return (
     <div className="">
       <h1>Cadastro de Usuário</h1>
-      <form className="flex flex-col gap-4">
-        <div>
-          <Label>ID</Label>
-          <Input type="id" disabled placeholder="ID"/>
-        </div>
-        <div>
-          <Label>Nome</Label>
-          <Input type="text" placeholder="Nome"/>
-        </div>
-        <div>
-          <Label>Email</Label>
-          <Input type="email" placeholder="Email"/>
-        </div>
-        <div>
-          <Label>Telefone</Label>
-          <Input type="text" placeholder="Telefone"/>
-        </div>
-        <Button className="w-28">Salvar</Button>
-      </form>
+      <Form {...form}>
+        <form onSubmit={form.handleSubmit(onSubmit)} className="flex flex-col gap-4">
+          <FormField
+            control={form.control}
+            name='id'
+            render={
+              ({field}) => (
+                <FormItem className="w-1/6">
+                  <FormLabel>Id</FormLabel>
+                  <FormControl>
+                    <Input {...field} disabled placeholder="ID" />
+                  </FormControl>
+                </FormItem>
+              )
+            }
+          />
+          <FormField
+            control={form.control}
+            name='nome'
+            render={
+              ({field}) => (
+                <FormItem className="w-2/6">
+                  <FormLabel>Nome</FormLabel>
+                  <FormControl>
+                    <Input className="" {...field} placeholder="Nome" />
+                  </FormControl>
+                  <FormMessage  />
+                </FormItem>
+              )
+            }
+          />
+          <div className="flex gap-5">
+            <FormField
+              control={form.control}
+              name='email'
+              render={
+                ({field}) => (
+                  <FormItem className="w-2/6" >
+                    <FormLabel>Email</FormLabel>
+                    <FormControl>
+                      <Input {...field} placeholder="Email" />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )
+              }
+            />
+            <FormField
+              control={form.control}
+              name='celular'
+              render={
+                ({field}) => (
+                  <FormItem className="w-1/6" >
+                    <FormLabel>Celular</FormLabel>
+                    <FormControl>
+                      <Input {...field} placeholder="Celular" />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )
+              }
+            />
+          </div>
+          <div className="flex gap-5  ">
+            <FormField
+              control={form.control}
+              name='sexo'
+              render={
+                ({field}) => (
+                  <FormItem className="flex flex-col w-36">
+                    <FormLabel>Sexo</FormLabel>
+                    <Select value={field.value} onValueChange={field.onChange} >
+                      <FormControl>
+                        <SelectTrigger className="w-full md:max-w-[30vw]">
+                          <SelectValue placeholder="Selecione o sexo" />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        <SelectItem value="M">Masculino</SelectItem>
+                        <SelectItem value="F">Feminino</SelectItem>
+                      </SelectContent>
+                    </Select>
+                    <FormMessage />
+                  </FormItem>
+                )
+              }
+            />
+            <FormField
+              control={form.control}
+              name='data_nascimento'
+              render={
+                ({field: {onChange, value}}) => (
+                  <FormItem className="flex flex-col ">
+                    <FormLabel>Data Nascimento</FormLabel>
+                    <FormControl>
+                      <DatePicker selected={value} onSelectChange={onChange} placeholder="Data Nascimento" />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )
+              }
+            />
+          </div>
+          <FormField
+              control={form.control}
+              name='perfil'
+              render={
+                ({field}) => (
+                  <FormItem className="w-2/6" >
+                    <FormLabel>Perfil</FormLabel>
+                    <Select value={field.value} onValueChange={field.onChange} defaultValue={'A'}>
+                      <FormControl>
+                        <SelectTrigger className="w-full md:max-w-[30vw]">
+                          <SelectValue placeholder="Selecione o perfil" />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        <SelectItem value="D" disabled>Master</SelectItem>
+                        <SelectItem value="A">Administrativo</SelectItem>
+                        <SelectItem value="C">Cliente</SelectItem>
+                        <SelectItem value="P">Pesquisador</SelectItem>
+                        <SelectItem value="U">Usuario</SelectItem>
+                      </SelectContent>
+                    </Select>
+                    <FormMessage />
+                  </FormItem>
+                )
+              }
+            />
+          <FormField
+            control={form.control}
+            name='religiao'
+            render={
+              ({field}) => (
+                <FormItem className="w-2/6">
+                  <FormLabel>Religião</FormLabel>
+                  <FormControl>
+                    <Input {...field} placeholder="Religião" />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )
+            }
+          />
+          <FormField
+            control={form.control}
+            name='email_gestor'
+            render={
+              ({field}) => (
+                <FormItem className="w-2/6">
+                  <FormLabel>Email do Gestor</FormLabel>
+                  <FormControl>
+                    <Input {...field} disabled placeholder="Email Gestor" />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )
+            }
+          />
+          <div className="flex justify-end">
+            <Button type="submit" className="w-28">Salvar</Button>
+          </div>
+        </form>
+      </Form>
     </div>
   )
 }

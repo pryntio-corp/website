@@ -73,7 +73,7 @@ export default function UsuarioPage() {
   const [data, setData] = useState<IUsuario[]>([])
 
   useEffect(() => {
-    fetch(`http://187.87.138.73:3000/usuarios?gestor=1&pagina=1&limite=10&ordenacao=id&direcao=asc`, {
+    fetch(`http://187.87.138.73:3000/usuarios?gestor=1&pagina=1&limite=100&ordenacao=id&direcao=asc`, {
       method: 'GET',
       headers: {
         'token': 'AHS&%6543GjksmI'

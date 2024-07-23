@@ -40,6 +40,11 @@ export function FormLogin() {
       if (response.status === 200) {
         router.push('/home')
       }
+      return response.json()
+    })
+    .then(res => {
+      localStorage.setItem('@ds:id_gestor', res.tbGestor.id)
+      localStorage.setItem('@ds:email_gestor', res.tbGestor.email)
     })
   }
 
@@ -47,25 +52,20 @@ export function FormLogin() {
     <div className="bg-secondary rounded-3xl h-96 p-8 ">
       <h1 className="text-primary-foreground font-bold text-2xl mb-1">Entrar</h1>
       <p className="text-sm font-normal text-secondary-foreground mb-7">Entre com o seus dados de acesso</p>
-      {/* <div className="flex items-center border-2 py-2 px-3 bg-white rounded-2xl mb-4">
-
-      </div>
-      <div className="flex items-center border-2 py-2 px-3 bg-white rounded-2xl">
-        <LockKeyholeIcon/>
-        <input className="pl-2 outline-none bg-transparent border-none" type="text" name="" id="" placeholder="Password" />
-      </div> */}
 
       <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)}>
+        <form className="space-y-3" onSubmit={form.handleSubmit(onSubmit)}>
           <FormField
             control={form.control}
             name='email'
             render={
               ({field}) => (
-                <FormItem>
-                  <UserCircle2Icon/>
-                  <FormControl>
-                    <Input {...field} className="pl-2 outline-none bg-transparent border-none" placeholder="Email" />
+                <FormItem >
+                  <FormControl className="">
+                    <div className="flex items-center pt-0 mt-0 border-2 px-3 space-x-2 space-y-0 bg-white rounded-2xl">
+                      <UserCircle2Icon/>
+                      <Input {...field} className="outline-none bg-transparent border-none" placeholder="Email" />
+                    </div>
                   </FormControl>
                 </FormItem>
               )
@@ -77,16 +77,17 @@ export function FormLogin() {
             render={
               ({field}) => (
                 <FormItem>
-                  <LockKeyholeIcon/>
                   <FormControl>
-                    <Input {...field} className="pl-2 outline-none bg-transparent border-none" />
+                    <div className="flex justify-center items-center border-2 px-3 space-x-2 bg-white rounded-2xl">
+                      <LockKeyholeIcon/>
+                      <Input {...field} className="pl-2 outline-none bg-transparent border-none" type="password" placeholder="senha" />
+                    </div>
                   </FormControl>
                 </FormItem>
               )
             }
           />
           <Button type="submit" className="block w-full bg-primary mt-4 py-2 rounded-xl text-white font-semibold mb-2">Login</Button>
-
         </form>
       </Form>
     </div>

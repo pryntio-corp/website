@@ -1,20 +1,42 @@
 "use client"
 
-import { format } from "date-fns"
-import { Calendar as CalendarIcon } from "lucide-react"
-import * as React from "react"
+import { format } from "date-fns";
+import { ptBR } from "date-fns/locale";
+import { Calendar as CalendarIcon } from "lucide-react";
+import * as React from "react";
 
-import { Button } from "@/components/ui/button"
-import { Calendar } from "@/components/ui/calendar"
+import { Button } from "@/components/ui/button";
+import { Calendar } from "@/components/ui/calendar";
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from "@/components/ui/popover"
-import { cn } from "@/lib/utils"
+} from "@/components/ui/popover";
+import { cn } from "@/lib/utils";
 
-export function DatePicker() {
+
+interface IDatePicker {
+  formatDate?: string
+  placeholder?: string
+  selected: Date | string | number | undefined
+  onSelectChange: (value: any) => void
+}
+
+export function DatePicker({
+  placeholder = 'Selecione uma data',
+  formatDate = 'dd/MM/yyyy',
+  selected,
+  onSelectChange
+}: IDatePicker) {
   const [date, setDate] = React.useState<Date>()
+
+  React.useEffect(() => {
+    if (selected) setDate(new Date(selected))
+  }, [selected])
+
+  React.useEffect(() => {
+    if (date) onSelectChange(date?.toISOString())
+  }, [date])
 
   return (
     <Popover>
@@ -27,14 +49,15 @@ export function DatePicker() {
           )}
         >
           <CalendarIcon className="mr-2 h-4 w-4" />
-          {date ? format(date, "dd/MM/yyyy") : <span>Selecione uma data</span>}
+          {date ? format(date, formatDate) : <span>{placeholder}</span>}
         </Button>
       </PopoverTrigger>
       <PopoverContent className="w-auto p-0">
         <Calendar
-          mode="single"
+          mode='single'
           selected={date}
           onSelect={setDate}
+          locale={ptBR}
           initialFocus
         />
       </PopoverContent>

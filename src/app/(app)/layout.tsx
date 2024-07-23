@@ -1,5 +1,6 @@
 'use client'
 import { Button } from "@/components/ui/button";
+import { Toaster } from "@/components/ui/toaster";
 import Link from "next/link";
 import { usePathname } from 'next/navigation';
 import { ReactNode } from "react";
@@ -10,7 +11,7 @@ export default function AppLayout({children}: Readonly<{children:ReactNode}>) {
   return (
     <div className="flex flex-col w-full h-screen">
       <header className="flex w-full h-[10vh] sm:h-[5vh] bg-primary items-center px-4">
-        <h1 className="text-white">DeepScore Web</h1>
+        <h1 className="text-white">DeepScore - Social Analytics</h1>
       </header>
       <div className="flex w-full h-full sm:h-[95vh]">
         <div className="flex flex-col w-[80%] md:max-w-48 h-full bg-secondary-foreground">
@@ -30,6 +31,7 @@ export default function AppLayout({children}: Readonly<{children:ReactNode}>) {
           {children}
         </div>
       </div>
+      <Toaster />
     </div>
   )
 }

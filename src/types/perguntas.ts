@@ -8,8 +8,7 @@ export interface IAlternativas{
   id?: string;
   identificador: string;
   titulo: string;
-  tipo_alternativa: number;
-  pergunta_pulo: string;
+  opcao: string;
 }
 
 export interface IClassificacao{
@@ -36,4 +35,10 @@ export interface IPerguntas {
   rodizio_alternativa: boolean;
   pergunta_opcao?: IPerguntasOpcao[]| never;
   pergunta_classificacao?: IPerguntasClassificador[]| never;
+}
+
+export interface IPerguntasState {
+  tipo_pergunta?: string | null;
+  alternativas?: IAlternativas[];
+  classificacao?: IClassificacao[];
 }

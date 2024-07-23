@@ -42,7 +42,7 @@ export default function PerguntaPage() {
   const [data, setData] = useState<IPerguntas[]>([])
 
   useEffect(() => {
-    fetch(`http://187.87.138.73:3000/perguntas?gestor=1&pagina=1&limite=10&ordenacao=id&direcao=asc`, {
+    fetch(`http://187.87.138.73:3000/perguntas?gestor=1&pagina=1&limite=100&ordenacao=id&direcao=desc`, {
       method: 'GET',
       headers: {
         'token': 'AHS&%6543GjksmI'
