@@ -18,7 +18,7 @@ export default function PesquisaLayout({children}: UsuarioLayoutProps) {
       <h2 className="scroll-m-20 text-xl font-extrabold tracking-tight lg:text-2xl">{path.split('/')[1].toUpperCase()}</h2>
       <div>
         {
-          path === '/pesquisa/cadastro' ? (
+          (path === '/pesquisa/cadastro' || path === '/pesquisa/editar') ? (
             <Button onClick={() => router.back()} variant="outline">Voltar</Button>
           ): (
             <Button onClick={() => router.push('/pesquisa/cadastro')} variant="outline">Cadastrar</Button>

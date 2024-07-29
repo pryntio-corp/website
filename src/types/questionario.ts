@@ -1,5 +1,6 @@
 export interface IQuestionario {
   id?: string;
-  titulo: string;
-  ativo: boolean;
+  nome: string;
+  status: boolean;
+  obs: string;
 }

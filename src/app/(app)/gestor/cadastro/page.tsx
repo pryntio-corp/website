@@ -3,6 +3,7 @@
 import { Button } from "@/components/ui/button";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/components/ui/use-toast";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
@@ -54,14 +55,15 @@ export default function GestorCadastroPage() {
     )
     })
     .then((response) => {
-      if (response.status === 200) route.back()
+
+      if (response.status === 200){
+        route.back()
+        toast({
+          description: "Gestor cadastrado com sucesso!!",
+          variant: 'default'
+        })
+      }
       return response.json()
-    })
-    .then(res => {
-      toast({
-        description: "Gestor cadastrado com sucesso!!",
-        variant: 'default'
-      })
     })
     .catch(err => {
       console.log('Erro Gestor', err)
@@ -83,7 +85,7 @@ export default function GestorCadastroPage() {
             name='id'
             render={
               ({field}) => (
-                <FormItem>
+                <FormItem className="w-1/6">
                   <FormLabel>Id</FormLabel>
                   <FormControl>
                     <Input {...field} disabled placeholder="ID" />
@@ -97,7 +99,7 @@ export default function GestorCadastroPage() {
             name='nome'
             render={
               ({field}) => (
-                <FormItem >
+                <FormItem className="w-2/6">
                   <FormLabel>Nome</FormLabel>
                   <FormControl>
                     <Input {...field} placeholder="Nome" />
@@ -107,15 +109,47 @@ export default function GestorCadastroPage() {
               )
             }
           />
+          <div className="flex gap-4">
+            <FormField
+              control={form.control}
+              name='email'
+              render={
+                ({field}) => (
+                  <FormItem className="w-2/6">
+                    <FormLabel>Email</FormLabel>
+                    <FormControl>
+                      <Input {...field} placeholder="Email" />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )
+              }
+            />
+            <FormField
+              control={form.control}
+              name='cnpj_cpf'
+              render={
+                ({field}) => (
+                  <FormItem >
+                    <FormLabel>CNPJ/CPF</FormLabel>
+                    <FormControl>
+                      <Input {...field} placeholder="CNPJ/CPF" />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )
+              }
+            />
+          </div>
           <FormField
             control={form.control}
-            name='email'
+            name='razao'
             render={
               ({field}) => (
-                <FormItem >
-                  <FormLabel>Email</FormLabel>
+                <FormItem className="w-2/6">
+                  <FormLabel>Razao Social</FormLabel>
                   <FormControl>
-                    <Input {...field} placeholder="Email" />
+                    <Input {...field} placeholder="Razao Social" />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -124,19 +158,74 @@ export default function GestorCadastroPage() {
           />
           <FormField
             control={form.control}
-            name='cnpj_cpf'
+            name='tipo'
             render={
               ({field}) => (
-                <FormItem >
-                  <FormLabel>CNPJ/CPF</FormLabel>
+                <FormItem className="w-1/6">
+                  <FormLabel>Tipo</FormLabel>
+                    <Select value={field.value} onValueChange={field.onChange} >
+                      <FormControl>
+                        <SelectTrigger className="w-full md:max-w-[30vw]">
+                          <SelectValue placeholder="Selecione o tipo" />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        <SelectItem value="F">Fisico</SelectItem>
+                        <SelectItem value="J">Jurídico</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  <FormMessage />
+                </FormItem>
+              )
+            }
+          />
+          <FormField
+            control={form.control}
+            name='cod_ibge'
+            render={
+              ({field}) => (
+                <FormItem className="w-1/6">
+                  <FormLabel >Cód. IBGE</FormLabel>
                   <FormControl>
-                    <Input {...field} placeholder="CNPJ/CPF" />
+                    <Input {...field} placeholder="Cod. IBGE" />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
               )
             }
           />
+          <div className="flex gap-4">
+            <FormField
+              control={form.control}
+              name='cidade'
+              render={
+                ({field}) => (
+                  <FormItem className="w-2/6">
+                    <FormLabel>Cidade</FormLabel>
+                    <FormControl>
+                      <Input {...field} placeholder="Cidade" />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )
+              }
+            />
+            <FormField
+              control={form.control}
+              name='uf'
+              render={
+                ({field}) => (
+                  <FormItem >
+                    <FormLabel>UF</FormLabel>
+                    <FormControl>
+                      <Input {...field} placeholder="UF" />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )
+              }
+            />
+          </div>
           <div className="flex justify-end">
             <Button type="submit" className="w-28">Salvar</Button>
           </div>

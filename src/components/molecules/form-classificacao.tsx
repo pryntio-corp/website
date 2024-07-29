@@ -23,7 +23,7 @@ const formSchema = z.object({
   titulo: z.string()
 })
 
-type IClassificacao = z.infer<typeof formSchema>
+export type IClassificacao = z.infer<typeof formSchema>
 
 export const columns: MRT_ColumnDef<IClassificacao>[] = [
   {
@@ -37,7 +37,11 @@ export const columns: MRT_ColumnDef<IClassificacao>[] = [
 
 ]
 
-export function FormClassificação() {
+interface FormClassificaçãoProps {
+  initial?: any
+}
+
+export function FormClassificação({initial}: FormClassificaçãoProps) {
   const [data, setData] = useState<IClassificacao[]>([])
   const {dispatch} = usePerguntaContext()
 
@@ -51,7 +55,12 @@ export function FormClassificação() {
   }
 
   const editList = (array: any[]) => {
-    let a = array.map((a, i) => ({...a, id: String(i + 1), position: i + 1}))
+    let a = array.map((a, i) => ({...a, id: String(i + 1), posicao: i + 1}))
+    setData(a)
+  }
+
+  const editListInitial = (array: any[]) => {
+    let a = array.map((a, i) => ({...a, posicao: i + 1}))
     setData(a)
   }
 
@@ -59,6 +68,10 @@ export function FormClassificação() {
     let a = data.filter((i) => i.posicao !== ind.posicao)
     setData(a)
   }
+
+  useEffect(() => {
+    editListInitial(initial)
+  }, [])
 
   useEffect(() => {
     dispatch({
@@ -142,8 +155,8 @@ export function FormClassificação() {
               )
             }
           />
-          <div className="w-full flex justify-end">
-            <Button type="submit" variant='outline'>Salvar</Button>
+          <div className="w-full p-3 flex justify-end">
+            <Button type="submit" variant='outline'>Adicionar</Button>
           </div>
         </form>
       </Form>

@@ -278,7 +278,7 @@ export default function PesquisaCadastroPage() {
               <Button onClick={() => removeItemList()} className="w-28">Remover</Button>
             </div>
             <div className="basis-[12%] flex flex-col grow-0 justify-center items-center">
-              <Button onClick={() => addList()} variant='outline' className="w-32 h-16">
+              <Button onClick={() => addList()} type="button" variant='outline' className="w-32 h-16">
                 <ArrowLeftFromLine/>
                 Adicionar
               </Button>

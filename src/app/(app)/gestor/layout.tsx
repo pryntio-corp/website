@@ -18,7 +18,7 @@ export default function GestorLayout({children}: GestorLayoutProps) {
       <h2 className="scroll-m-20 text-xl font-extrabold tracking-tight lg:text-2xl">{path.split('/')[1].toUpperCase()}</h2>
       <div>
         {
-          path === '/gestor/cadastro' ? (
+          (path === '/gestor/cadastro' || path === '/gestor/editar') ? (
             <Button onClick={() => router.back()} variant="outline">Voltar</Button>
           ): (
             <Button onClick={() => router.push('/gestor/cadastro')} variant="outline">Cadastrar</Button>

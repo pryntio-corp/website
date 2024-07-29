@@ -19,7 +19,7 @@ export default function PerguntaLayout({ children }: PerguntaLayoutProps) {
         <h2 className="scroll-m-20 text-xl font-extrabold tracking-tight lg:text-2xl">{path.split('/')[1].toUpperCase()}</h2>
         <div>
           {
-            path === '/pergunta/cadastro' ? (
+            (path === '/pergunta/cadastro' || path === '/pergunta/editar') ? (
               <Button onClick={() => router.back()} variant="outline">Voltar</Button>
             ): (
               <Button onClick={() => router.push('/pergunta/cadastro')} variant="outline">Cadastrar</Button>

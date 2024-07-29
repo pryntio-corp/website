@@ -21,10 +21,11 @@ const formSchema = z.object({
   identificador: z.string(),
   titulo: z.string(),
   opcao: z.string(),
-  posicao: z.number().optional()
+  posicao: z.number().optional(),
+  opcao_aberta: z.number().default(0)
 })
 
-type IAlternativa = z.infer<typeof formSchema>
+export type IAlternativa = z.infer<typeof formSchema>
 
 export const columns: MRT_ColumnDef<IAlternativa>[] = [
   {
@@ -41,9 +42,13 @@ export const columns: MRT_ColumnDef<IAlternativa>[] = [
   }
 ]
 
-export function FormAlternativa() {
+interface FormAlternativaProps {
+  initial?: any | any[]
+}
+
+export function FormAlternativa({initial}: FormAlternativaProps) {
   const [data, setData] = useState<IAlternativa[]>([])
-  const {dispatch} = usePerguntaContext()
+  const {pergunta, dispatch} = usePerguntaContext()
 
   const form = useForm<IAlternativa>({
     resolver: zodResolver(formSchema)
@@ -51,11 +56,15 @@ export function FormAlternativa() {
 
   const addList = (ev: IAlternativa) => {
     let a = data.concat(ev)
-    setData(a.map((a, i) => ({...a, id: String(i + 1)})))
+    setData(a.map((a, i) => ({...a, id: String(i + 1), posicao: i + 1, opcao_aberta: 0})))
   }
 
   const editList = (array: any[]) => {
-    let a = array.map((a, i) => ({...a, id: String(i + 1), position: i + 1}))
+    let a = array.map((a, i) => ({...a, id: String(i + 1), posicao: i + 1, opcao_aberta: 0}))
+    setData(a)
+  }
+  const editListInitial = (array: any[]) => {
+    let a = array.map((a, i) => ({...a, posicao: i + 1, opcao_aberta: 0}))
     setData(a)
   }
 
@@ -67,6 +76,10 @@ export function FormAlternativa() {
   useEffect(() => {
     dispatch({type: 'SET_ALTERNATIVAS', alternativas: data})
   },[data])
+
+  useEffect(() => {
+    editListInitial(initial)
+  },[initial])
 
   const table = useMaterialReactTable({
     autoResetPageIndex: false,
@@ -158,8 +171,8 @@ export function FormAlternativa() {
               )
             }
           />
-          <div className="w-full flex justify-end">
-            <Button type="submit" variant='outline'>Salvar</Button>
+          <div className="w-full p-3 flex justify-end">
+            <Button type="submit" variant='outline'>Adicionar</Button>
           </div>
         </form>
       </Form>

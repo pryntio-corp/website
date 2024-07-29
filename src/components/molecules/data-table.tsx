@@ -46,8 +46,6 @@ export function DataTable<TData, TValue>({
     },
   })
 
-
-
   React.useEffect(()=> {
     if (rowsSelected !== undefined) rowsSelected(table.getPreFilteredRowModel().rows.filter(t => t.getIsSelected() === true))
   }, [rowSelect])
@@ -98,12 +96,17 @@ export function DataTable<TData, TValue>({
       </Table>
       <div className="flex items-center justify-between px-2">
         <div className="flex-1 text-sm text-muted-foreground">
-          {table.getFilteredSelectedRowModel().rows.length} of{" "}
-          {table.getFilteredRowModel().rows.length} row(s) selected.
+          {table.getIsSomeRowsSelected() && (
+            <>
+              {table.getFilteredSelectedRowModel().rows.length} de{" "}
+              {table.getFilteredRowModel().rows.length} linhas(s) selecionadas.
+            </>
+          )}
+
         </div>
         <div className="flex items-center space-x-6 lg:space-x-8">
           <div className="flex items-center space-x-2">
-            <p className="text-sm font-medium">Rows per page</p>
+            <p className="text-sm font-medium">Linhas por página</p>
             <Select
               value={`${table.getState().pagination.pageSize}`}
               onValueChange={(value) => {
@@ -123,7 +126,7 @@ export function DataTable<TData, TValue>({
             </Select>
           </div>
           <div className="flex w-[100px] items-center justify-center text-sm font-medium">
-            Page {table.getState().pagination.pageIndex + 1} of{" "}
+            Página {table.getState().pagination.pageIndex + 1} de{" "}
             {table.getPageCount()}
           </div>
           <div className="flex items-center space-x-2">
@@ -133,7 +136,7 @@ export function DataTable<TData, TValue>({
               onClick={() => table.setPageIndex(0)}
               disabled={!table.getCanPreviousPage()}
             >
-              <span className="sr-only">Go to first page</span>
+              <span className="sr-only">Ir para o inicio</span>
               <DoubleArrowLeftIcon className="h-4 w-4" />
             </Button>
             <Button
@@ -142,7 +145,7 @@ export function DataTable<TData, TValue>({
               onClick={() => table.previousPage()}
               disabled={!table.getCanPreviousPage()}
             >
-              <span className="sr-only">Go to previous page</span>
+              <span className="sr-only">Ir para o anterior</span>
               <ChevronLeftIcon className="h-4 w-4" />
             </Button>
             <Button
@@ -151,7 +154,7 @@ export function DataTable<TData, TValue>({
               onClick={() => table.nextPage()}
               disabled={!table.getCanNextPage()}
             >
-              <span className="sr-only">Go to next page</span>
+              <span className="sr-only">Ir para o próximo</span>
               <ChevronRightIcon className="h-4 w-4" />
             </Button>
             <Button
@@ -160,7 +163,7 @@ export function DataTable<TData, TValue>({
               onClick={() => table.setPageIndex(table.getPageCount() - 1)}
               disabled={!table.getCanNextPage()}
             >
-              <span className="sr-only">Go to last page</span>
+              <span className="sr-only">Ir para o último</span>
               <DoubleArrowRightIcon className="h-4 w-4" />
             </Button>
           </div>
