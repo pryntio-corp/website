@@ -58,20 +58,20 @@ export default function UsuarioCadastroPage() {
     )
     })
     .then((response) => {
-      if (response.status === 200) route.back()
+      if (response.status === 200) {
+        route.back()
+        toast({
+          description: "Usuário Alterado!!",
+          variant: 'default'
+        })
+      }
       return response.json()
-    })
-    .then(res => {
-      toast({
-        description: "Usuário cadastrado com sucesso!!",
-        variant: 'default'
-      })
     })
     .catch(err => {
       console.log('Erro Usuário', err)
       toast({
         title: 'Ops! Houve um erro...',
-        description: "Erro ao salvar o usuário!",
+        description: "Erro ao editar o usuário!",
         variant: 'destructive'
       })
     })

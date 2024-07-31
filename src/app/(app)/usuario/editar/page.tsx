@@ -38,6 +38,7 @@ function UsuarioEditarPage() {
   })
 
   const onSubmit = async (ev: IUsuario) => {
+    console.log('')
     await fetch('http://187.87.138.73:3000/usuario', {
       method: 'POST',
       headers: {
@@ -59,14 +60,14 @@ function UsuarioEditarPage() {
     )
     })
     .then((response) => {
-      if (response.status === 200) route.back()
+      if (response.status === 200) {
+        route.back()
+        toast({
+          description: "Usuário Salvo!!",
+          variant: 'default'
+        })
+      }
       return response.json()
-    })
-    .then(res => {
-      toast({
-        description: "Usuário cadastrado com sucesso!!",
-        variant: 'default'
-      })
     })
     .catch(err => {
       console.log('Erro Usuário', err)

@@ -54,7 +54,6 @@ function PerguntaEditarPage() {
   })
 
   async function onSubmit() {
-
     await fetch('http://187.87.138.73:3000/pergunta', {
       method: 'POST',
       headers: {
@@ -85,7 +84,7 @@ function PerguntaEditarPage() {
         route.back()
         toast({
           description: "Pergunta alterada com sucesso!!",
-          variant: 'default'
+          variant: 'success'
         })
       } else {
         console.log('erro pergunta', response)
@@ -106,6 +105,7 @@ function PerguntaEditarPage() {
       })
     })
   }
+
   useEffect(() => {
     const idGestor = localStorage.getItem('@ds:id_gestor')
     if (idGestor) form.setValue('idGestor', idGestor)
@@ -226,7 +226,7 @@ function PerguntaEditarPage() {
                   <FormItem className="flex flex-col ">
                     <FormLabel>Data limite</FormLabel>
                     <FormControl>
-                      <DatePicker selected={value} onSelectChange={onChange} placeholder="Data Nascimento" />
+                      <DatePicker selected={value} onSelectChange={onChange} placeholder="Data limite" />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -244,7 +244,6 @@ function PerguntaEditarPage() {
                   <Checkbox checked={field.value} onCheckedChange={field.onChange}  />
                 </FormControl>
                 <FormLabel>Obrigatória</FormLabel>
-                <FormMessage />
               </FormItem>
             )
           }

@@ -51,7 +51,7 @@ export default function PerguntaCadastroPage() {
 
   async function onSubmit() {
 
-     await fetch('http://187.87.138.73:3000/pergunta', {
+    await fetch('http://187.87.138.73:3000/pergunta', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -79,7 +79,7 @@ export default function PerguntaCadastroPage() {
         route.back()
         toast({
           description: "Pergunta cadastrado com sucesso!!",
-          variant: 'default'
+          variant: 'success'
         })
       } else {
         toast({
@@ -135,23 +135,6 @@ export default function PerguntaCadastroPage() {
               )
             }
           />
-        </div>
-        <div className="flex gap-4 items-end">
-          <FormField
-            control={form.control}
-            name='titulo'
-            render={
-              ({field}) => (
-                <FormItem className="w-2/6">
-                  <FormLabel>Título</FormLabel>
-                  <FormControl>
-                    <Input placeholder="Título" {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )
-            }
-          />
           <FormField
             control={form.control}
             name='pergunta_tipo'
@@ -196,6 +179,26 @@ export default function PerguntaCadastroPage() {
             )
           }
         />
+        </div>
+        <FormField
+            control={form.control}
+            name='titulo'
+            render={
+              ({field}) => (
+                <FormItem className="">
+                  <FormLabel>Título</FormLabel>
+                  <FormControl>
+                    <Input placeholder="Título" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )
+            }
+          />
+        <div className="flex gap-4 items-end">
+
+
+
         </div>
         <FormField
           control={form.control}

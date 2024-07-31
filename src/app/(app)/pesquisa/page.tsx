@@ -131,10 +131,11 @@ export default function PesquisaPage() {
       },
     })
     .then(res => res.json())
-    .then((response) => {
-      setData(response.data)
+    .then(({data}) => {
+
+      setData(data?data:[])
     })
-  }, [])
+  }, [filter])
 
   return (
     <div className="">

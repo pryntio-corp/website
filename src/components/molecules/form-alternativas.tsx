@@ -1,10 +1,12 @@
 'use client'
 
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { usePerguntaContext } from "@/context/perguntas-context";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { Trash2Icon } from "lucide-react";
 import {
   MRT_TableContainer,
   useMaterialReactTable,
@@ -27,20 +29,7 @@ const formSchema = z.object({
 
 export type IAlternativa = z.infer<typeof formSchema>
 
-export const columns: MRT_ColumnDef<IAlternativa>[] = [
-  {
-    accessorKey: "titulo",
-    header: "Titulo",
-  },
-  {
-    accessorKey: "identificador",
-    header: "Identificador",
-  },
-  {
-    accessorKey: "opcao",
-    header: "Alternativa",
-  }
-]
+
 
 interface FormAlternativaProps {
   initial?: any | any[]
@@ -49,6 +38,28 @@ interface FormAlternativaProps {
 export function FormAlternativa({initial}: FormAlternativaProps) {
   const [data, setData] = useState<IAlternativa[]>([])
   const {pergunta, dispatch} = usePerguntaContext()
+
+const columns: MRT_ColumnDef<IAlternativa>[] = [
+  {
+    accessorKey: "titulo",
+    header: "Titulo",
+    maxSize: 120,
+    size: 100,
+    enableColumnActions: false
+  },
+  {
+    accessorKey: "identificador",
+    header: "Identificador",
+    maxSize: 80,
+    enableColumnActions: false
+
+  },
+  {
+    accessorKey: "opcao",
+    header: "Alternativa",
+    enableColumnActions: false
+  }
+]
 
   const form = useForm<IAlternativa>({
     resolver: zodResolver(formSchema)
@@ -64,7 +75,8 @@ export function FormAlternativa({initial}: FormAlternativaProps) {
     setData(a)
   }
   const editListInitial = (array: any[]) => {
-    let a = array.map((a, i) => ({...a, posicao: i + 1, opcao_aberta: 0}))
+    let arr = array ? array : []
+    let a = arr.map((a, i) => ({...a, posicao: i + 1, opcao_aberta: 0}))
     setData(a)
   }
 
@@ -78,7 +90,7 @@ export function FormAlternativa({initial}: FormAlternativaProps) {
   },[data])
 
   useEffect(() => {
-    editListInitial(initial)
+    if (initial) editListInitial(initial)
   },[initial])
 
   const table = useMaterialReactTable({
@@ -88,6 +100,7 @@ export function FormAlternativa({initial}: FormAlternativaProps) {
     enableRowOrdering: true,
     enableSorting: false,
     enableRowNumbers: true,
+    enableRowActions: true,
     muiRowDragHandleProps: ({ table }) => ({
       onDragEnd: () => {
         const { draggingRow, hoveredRow } = table.getState();
@@ -101,6 +114,11 @@ export function FormAlternativa({initial}: FormAlternativaProps) {
         }
       },
     }),
+    renderRowActions: ({ row, table }) => (
+      <Button className="p-2 bg-transparent hover:bg-white" variant="ghost" size="icon">
+        <Trash2Icon className="h-3 w-3 text-red-500 bg-transparent" />
+      </Button>
+    )
   });
 
   return (
@@ -158,15 +176,15 @@ export function FormAlternativa({initial}: FormAlternativaProps) {
           />
           <FormField
             control={form.control}
-            name='opcao'
+            name='opcao_aberta'
             render={
               ({field}) => (
-                <FormItem>
-                  <FormLabel>Tipo Alternativa</FormLabel>
-                  <FormControl>
-                    <Input placeholder="Tipo Alternativa" {...field} />
-                  </FormControl>
-                  <FormMessage />
+                <FormItem className="flex gap-1 items-center">
+                <FormControl>
+                  <Checkbox checked={field.value} onCheckedChange={field.onChange}  />
+                </FormControl>
+                <FormLabel>Aberta?</FormLabel>
+                <FormMessage/>
                 </FormItem>
               )
             }

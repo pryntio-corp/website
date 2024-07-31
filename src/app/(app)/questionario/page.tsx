@@ -131,9 +131,10 @@ export default function QuestionarioPage() {
     })
     .then(res => res.json())
     .then((response) => {
-      setData(response.data)
+      let data = response.data
+      setData(data? data : [])
     })
-  }, [])
+  }, [filter])
 
   return (
     <div className="">

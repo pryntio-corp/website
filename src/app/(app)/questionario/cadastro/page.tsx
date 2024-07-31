@@ -233,9 +233,9 @@ export default function PesquisaCadastroPage() {
                 render={
                   ({field}) => (
                     <FormItem>
-                      <FormLabel>Nome</FormLabel>
-                      <FormControl>
-                        <Input {...field}  placeholder="Nome" />
+                      <FormLabel>Título</FormLabel>
+                      <FormControl className="w-[45rem]">
+                        <Input {...field}  placeholder="Titulo" />
                       </FormControl>
                     </FormItem>
                   )

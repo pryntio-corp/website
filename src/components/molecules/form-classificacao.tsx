@@ -60,7 +60,8 @@ export function FormClassificação({initial}: FormClassificaçãoProps) {
   }
 
   const editListInitial = (array: any[]) => {
-    let a = array.map((a, i) => ({...a, posicao: i + 1}))
+    let arr = array ? array : []
+    let a = arr.map((a, i) => ({...a, posicao: i + 1, opcao_aberta: 0}))
     setData(a)
   }
 
