@@ -1,5 +1,10 @@
+import React from "react";
 
-export default function Home() {
+export default function SigninLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
 
   return (
     <main className="max-sm:flex-col h-screen flex">
@@ -16,9 +21,7 @@ export default function Home() {
         </div>
       </div>
       <div className="flex w-1/2 max-sm:w-1/2 h-full justify-center items-center bg-white">
-        <p className="text-neutral-400 font-medium text-2xl mt-1">
-            Em breve
-          </p>
+        {children}
       </div>
     </main>
   );
