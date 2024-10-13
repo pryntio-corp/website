@@ -4,7 +4,7 @@ export const navList = [
     route: '/'
   },
   {
-    label: 'Clientes',
-    route: '/customer'
+    label: 'Contatos',
+    route: '/contacts'
   },
 ]
