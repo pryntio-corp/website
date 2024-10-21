@@ -18,13 +18,11 @@ interface IFormValues {
   email: string
 }
 
-export default function Home() {
+export function Home() {
 
   const form = useForm<IFormValues>();
 
   const handleForm = async (data:IFormValues) => {
-    console.log('form', data)
-
     await signIn('email', { email: data.email })
   }
 

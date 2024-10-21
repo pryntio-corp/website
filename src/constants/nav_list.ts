@@ -7,4 +7,8 @@ export const navList = [
     label: 'Contatos',
     route: '/contacts'
   },
+  {
+    label: 'Pedidos',
+    route: '/orders'
+  },
 ]
