@@ -18,7 +18,7 @@ interface IFormValues {
   email: string
 }
 
-export function Home() {
+export default function Home() {
 
   const form = useForm<IFormValues>();
 
