@@ -1,4 +1,4 @@
-
+'use client'
 
 import { ArrowRight } from 'lucide-react';
 
@@ -24,9 +24,6 @@ export default function HomePage() {
                 <ArrowRight className="mr-2 size-4" />
                 Fazer login
               </Button>
-              {/* <Button variant="outline" className="w-full sm:w-auto">
-                Secondary
-              </Button> */}
             </div>
           </div>
           <div className="relative aspect-[3/4]">
