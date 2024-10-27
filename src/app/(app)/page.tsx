@@ -5,9 +5,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Activity, ArrowUpRight, CreditCard, DollarSign, Users } from "lucide-react";
 import Link from "next/link";
-import { ReactNode } from "react";
 
-export default function AppPage({children}: Readonly<{children:ReactNode}>) {
+export default function AppPage() {
 
   return (
     <div className="flex w-full flex-col">
