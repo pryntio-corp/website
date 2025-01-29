@@ -25,8 +25,10 @@ const config = {
   			background: 'hsl(var(--background))',
   			foreground: 'hsl(var(--foreground))',
   			primary: {
-  				DEFAULT: 'hsl(var(--primary))',
-  				foreground: 'hsl(var(--primary-foreground))'
+  				// DEFAULT: 'hsl(var(--primary))',
+          DEFAULT: "#064E3B",
+  				foreground: 'hsl(var(--primary-foreground))',
+          hover: "#10B981",
   			},
   			secondary: {
   				DEFAULT: 'hsl(var(--secondary))',
@@ -61,7 +63,21 @@ const config = {
   				'accent-foreground': 'hsl(var(--sidebar-accent-foreground))',
   				border: 'hsl(var(--sidebar-border))',
   				ring: 'hsl(var(--sidebar-ring))'
-  			}
+  			},
+        mint: {
+          DEFAULT: "#10B981",
+          50: "#ECFDF5",
+          500: "#10B981",
+          600: "#059669",
+          700: "#047857",
+        },
+        dark: {
+          DEFAULT: "#1F2937",
+          50: "#374151",
+          100: "#1F2937",
+          200: "#111827",
+          300: "#0F172A",
+        },
   		},
   		borderRadius: {
   			lg: 'var(--radius)',
@@ -95,7 +111,11 @@ const config = {
   			'accordion-down': 'accordion-down 0.2s ease-out',
   			'accordion-up': 'accordion-up 0.2s ease-out',
 				wiggle: 'wiggle 1s ease-in-out infinite',
-  		}
+  		},
+			backgroundImage: {
+        "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
+        "gradient-conic": "conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))",
+      },
   	}
   },
   plugins: [require("tailwindcss-animate")],
