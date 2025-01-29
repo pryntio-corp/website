@@ -11,7 +11,6 @@ import {
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { signIn } from "next-auth/react";
 import { useForm } from "react-hook-form";
 
 interface IFormValues {
@@ -23,7 +22,7 @@ export default function AuthPage() {
   const form = useForm<IFormValues>();
 
   const handleForm = async (data:IFormValues) => {
-    await signIn('email', { email: data.email })
+    // await signIn('email', { email: data.email })
   }
 
   return (

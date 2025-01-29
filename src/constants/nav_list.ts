@@ -1,7 +1,7 @@
 export const navList = [
   {
     label: 'Dashboard',
-    route: '/'
+    route: '/',
   },
   {
     label: 'Contatos',
