@@ -1,14 +1,31 @@
-export const navList = [
+import {
+  BoxesIcon,
+  LayoutDashboard,
+  ListIcon,
+  PersonStanding
+} from 'lucide-react';
+
+import { INavigation } from '@/models/INavigation';
+
+export const navList: INavigation[] = [
   {
-    label: 'Dashboard',
-    route: '/',
+    title: 'Dashboard',
+    url: '/app/',
+    icon: LayoutDashboard
   },
   {
-    label: 'Contatos',
-    route: '/contacts'
+    title: 'Contatos',
+    url: '#',
+    icon: PersonStanding
   },
   {
-    label: 'Pedidos',
-    route: '/orders'
+    title: 'Pedidos',
+    url: '#',
+    icon: ListIcon,
+  },
+  {
+    title: 'Produtos',
+    url: '#',
+    icon: BoxesIcon,
   },
 ]
