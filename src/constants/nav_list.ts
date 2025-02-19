@@ -5,17 +5,17 @@ import {
   PersonStanding
 } from 'lucide-react';
 
-import { INavigation } from '@/models/INavigation';
+import { INavigation } from '@/types/INavigation';
 
 export const navList: INavigation[] = [
   {
     title: 'Dashboard',
-    url: '/app/',
+    url: '/',
     icon: LayoutDashboard
   },
   {
-    title: 'Contatos',
-    url: '#',
+    title: 'Clientes',
+    url: '/customer',
     icon: PersonStanding
   },
   {

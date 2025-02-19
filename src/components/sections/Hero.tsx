@@ -20,7 +20,7 @@ export default function Hero() {
           <ArrowRight className="ml-2 h-4 w-4" />
         </Button>
         <Button variant="outline" size="lg">
-          Agendar Demo
+          Fale conosco
         </Button>
       </div>
       <div className="mt-8 w-full max-w-4xl animate-fade-in">

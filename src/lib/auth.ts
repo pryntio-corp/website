@@ -1,7 +1,7 @@
-import { db } from "@/services/database"
 import { DrizzleAdapter } from "@auth/drizzle-adapter"
 import NextAuth from "next-auth"
 import EmailProvider from "next-auth/providers/email"
+import { db } from "./drizzle"
 
 export const { auth, handlers, signIn, signOut } = NextAuth({
   pages: {
