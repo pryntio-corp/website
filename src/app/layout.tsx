@@ -8,6 +8,11 @@ const inter = Inter({ subsets: ["latin"] });
 export const metadata: Metadata = {
   title: "Pryntio - Soluções Inteligentes",
   description: "Pryntio oferece soluções inovadoras e eficientes para empresas modernas.",
+  authors: [{name: "Ludriano Washington", url: "https://ludrianowashington.vercel.app"}],
+  keywords: ["Pryntio", "Soluções Inteligentes", "Inovação", "Eficiência", "Sistemas para gráfica", "Sistemas para impressão",
+     "Tecnologia", "Gráfica", "Gestão de Gráfica", "Gestor", "Impressão", "Impressão Digital", "Impressão Offset",
+     "Impressão Gráfica", "Comunicação Visual", "Dono de Gráfica", "Dono de Grafica Digital", "Dono de Grafica Offset"],
+
 }
 
 export default function RootLayout({

@@ -1,7 +1,6 @@
 'use client'
 
 import AppSidebar from "@/components/sections/SidebarApp";
-import { ThemeProvider } from "@/components/theme-provider";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import { Inter } from "next/font/google";
 import { usePathname } from "next/navigation";
@@ -19,20 +18,21 @@ export default function PrivateLayout({children}: IApplication) {
   return (
     <html lang="pt-BR" suppressHydrationWarning>
       <body className={inter.className}>
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <div className="flex flex-col w-full min-h-screen">
             <SidebarProvider>
               <AppSidebar/>
               <SidebarInset>
-                <div className="flex w-full h-full xs:h-[95vh]">
-                  <div className="container flex flex-col mx-5 py-5 gap-4 overflow-y-auto">
-                    {children}
+                <div className="flex w-full h-full xs:h-[95vh] border-l-[1px] border-l-gray-400">
+                  <div className="flex flex-col overflow-y-auto">
+                    <div className="flex w-full h-12 md:h-16 mb-5 bg-primary"></div>
+                    <div className="flex w-full h-full p-5">
+                      {children}
+                    </div>
                   </div>
                 </div>
               </SidebarInset>
             </SidebarProvider>
           </div>
-        </ThemeProvider>
       </body>
     </html>
   );
