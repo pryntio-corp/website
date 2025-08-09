@@ -3,6 +3,7 @@ import {
   Contact,
   Files,
   LayoutDashboard,
+  MessagesSquare,
   PersonStanding,
   ReceiptText,
   UserCircle,
@@ -55,5 +56,10 @@ export const navList: INavigation[] = [
     title: 'Relatórios',
     url: '/reports',
     icon: Files,
+  },
+  {
+    title: 'Chat',
+    url: '/chat',
+    icon: MessagesSquare,
   },
 ]

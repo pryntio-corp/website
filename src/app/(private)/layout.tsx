@@ -18,11 +18,11 @@ export default function PrivateLayout({children}: IApplication) {
   return (
     <html lang="pt-BR" suppressHydrationWarning>
       <body className={inter.className}>
-          <div className="flex flex-col w-full min-h-screen">
+          <div className="flex-1 flex-col w-full min-h-screen">
             <SidebarProvider>
               <AppSidebar/>
               <SidebarInset>
-                <div className="flex w-full h-full xs:h-[95vh] border-l-[1px] border-l-gray-400">
+                <div className="flex-1 w-full h-full xs:h-[95vh] border-l-[1px] border-l-gray-400">
                   <div className="flex flex-col overflow-y-auto">
                     <div className="flex w-full h-12 md:h-16 mb-5 bg-primary"></div>
                     <div className="flex w-full h-full p-5">
