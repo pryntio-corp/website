@@ -28,7 +28,7 @@ export default function Navbar() {
         </nav>
         <div className="flex items-center space-x-4">
           <ThemeToggle />
-          <Button onClick={() => router.push('/auth')} variant="ghost" size="sm">
+          <Button onClick={() => {}} variant="ghost" size="sm">
             Entrar
           </Button>
           <Button size="sm">Experimente Grátis</Button>

@@ -1,5 +1,7 @@
 import { Toaster } from "@/components/common/toast/toaster";
+import MouseMoveEffect from "@/components/mouse-move-effect";
 import type { Metadata } from "next";
+import { ThemeProvider } from "next-themes";
 import { Inter } from "next/font/google";
 import type React from "react";
 import "./globals.css";
@@ -25,7 +27,10 @@ export default function RootLayout({
   return (
     <html lang="pt-BR" suppressHydrationWarning>
       <body className={inter.className}>
-        {children}
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+          <MouseMoveEffect />
+          {children}
+        </ThemeProvider>
         <Toaster />
       </body>
     </html>
