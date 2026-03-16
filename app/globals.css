@@ -1,0 +1,125 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Dark theme as default */
+  --background: oklch(0.13 0.018 264);
+  --foreground: oklch(0.94 0.006 264);
+  --card: oklch(0.17 0.018 264);
+  --card-foreground: oklch(0.94 0.006 264);
+  --popover: oklch(0.17 0.018 264);
+  --popover-foreground: oklch(0.94 0.006 264);
+  --primary: oklch(0.62 0.2 264);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.22 0.018 264);
+  --secondary-foreground: oklch(0.94 0.006 264);
+  --muted: oklch(0.22 0.018 264);
+  --muted-foreground: oklch(0.58 0.014 264);
+  --accent: oklch(0.22 0.018 264);
+  --accent-foreground: oklch(0.94 0.006 264);
+  --destructive: oklch(0.48 0.19 27);
+  --destructive-foreground: oklch(0.94 0.006 264);
+  --border: oklch(0.26 0.018 264);
+  --input: oklch(0.22 0.018 264);
+  --ring: oklch(0.62 0.2 264);
+  --chart-1: oklch(0.62 0.2 264);
+  --chart-2: oklch(0.65 0.17 162);
+  --chart-3: oklch(0.75 0.18 70);
+  --chart-4: oklch(0.62 0.24 300);
+  --chart-5: oklch(0.62 0.22 16);
+  --radius: 0.75rem;
+  --sidebar: oklch(0.17 0.018 264);
+  --sidebar-foreground: oklch(0.94 0.006 264);
+  --sidebar-primary: oklch(0.62 0.2 264);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.22 0.018 264);
+  --sidebar-accent-foreground: oklch(0.94 0.006 264);
+  --sidebar-border: oklch(0.26 0.018 264);
+  --sidebar-ring: oklch(0.62 0.2 264);
+
+  /* Brand tokens */
+  --brand: oklch(0.62 0.2 264);
+  --brand-light: oklch(0.72 0.17 264);
+  --brand-dark: oklch(0.44 0.2 264);
+  --surface: oklch(0.17 0.018 264);
+  --surface-raised: oklch(0.2 0.018 264);
+
+  /* Semantic status tokens */
+  --danger-bg: oklch(0.22 0.06 27);
+  --danger-border: oklch(0.38 0.14 27);
+  --danger-text: oklch(0.78 0.12 27);
+  --success-bg: oklch(0.18 0.06 152);
+  --success-border: oklch(0.35 0.12 152);
+  --success-text: oklch(0.72 0.15 152);
+}
+
+@theme inline {
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono', 'Geist Mono Fallback', ui-monospace, monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-brand: var(--brand);
+  --color-brand-light: var(--brand-light);
+  --color-brand-dark: var(--brand-dark);
+  --color-danger-bg: var(--danger-bg);
+  --color-danger-border: var(--danger-border);
+  --color-danger-text: var(--danger-text);
+  --color-success-bg: var(--success-bg);
+  --color-success-border: var(--success-border);
+  --color-success-text: var(--success-text);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    letter-spacing: -0.02em;
+    font-weight: 700;
+  }
+}
