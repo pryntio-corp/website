@@ -1,5 +1,5 @@
-import { PageLayout } from "@/components/page-layout"
 import { PageHeader } from "@/components/page-header"
+import { PageLayout } from "@/components/page-layout"
 import { Button } from "@/components/ui/button"
 import { Check, Clock } from "lucide-react"
 
@@ -43,6 +43,12 @@ export default function PrecosPage() {
               <input
                 type="email"
                 placeholder="seu@email.com.br"
+                className="flex-1 px-4 py-3 rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary text-sm font-sans"
+                required
+              />
+              <input
+                type="tel"
+                placeholder="(99) 99999-9999"
                 className="flex-1 px-4 py-3 rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary text-sm font-sans"
                 required
               />
