@@ -1,15 +1,15 @@
 "use client"
 
-import { useState, useEffect } from "react"
-import Link from "next/link"
-import { Menu, X, Printer } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
+import { Menu, X } from "lucide-react"
+import Image from "next/image"
+import Link from "next/link"
+import { useEffect, useState } from "react"
 
 const navLinks = [
   { label: "Plataforma", href: "/#plataforma" },
   { label: "Como Funciona", href: "/#como-funciona" },
-  { label: "Blog", href: "/blog" },
   { label: "Preços", href: "/precos" },
 ]
 
@@ -35,13 +35,14 @@ export function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2 group">
-            <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
-              <Printer className="w-4 h-4 text-primary-foreground" />
-            </div>
-            <span className="text-xl font-bold tracking-tight text-foreground">
-              pryntio
-            </span>
+          <Link href="/" className="flex items-center justify-center gap-2 group">
+            <Image
+              src="/logo-cor.png"
+              alt="pryntio logo"
+              width={32}
+              height={32}
+              className="w-auto h-10 rounded-lg flex items-center justify-center"
+            />
           </Link>
 
           {/* Desktop nav */}

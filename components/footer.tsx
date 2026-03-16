@@ -1,5 +1,5 @@
+import Image from "next/image"
 import Link from "next/link"
-import { Printer } from "lucide-react"
 
 const footerLinks = {
   Produto: [
@@ -30,12 +30,13 @@ export function Footer() {
         <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-10">
           {/* Brand */}
           <div className="lg:col-span-1 flex flex-col gap-4">
-            <Link href="/" className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
-                <Printer className="w-4 h-4 text-primary-foreground" />
-              </div>
-              <span className="text-xl font-bold tracking-tight text-foreground">pryntio</span>
-            </Link>
+            <Image
+              src="/logo-cor.png"
+              alt="pryntio logo"
+              width={32}
+              height={32}
+              className="w-[80%] h-11 rounded-lg flex items-center justify-center"
+            />
             <p className="text-sm text-muted-foreground leading-relaxed max-w-[200px]">
               A plataforma operacional especializada para o mercado gráfico.
             </p>
