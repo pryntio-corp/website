@@ -1,0 +1,109 @@
+{
+  "Metadata": {
+    "title": "Pryntio — Print Shop Management Software & Visual Communication ERP",
+    "description": "Pryntio is the ultimate management software for print shops. Organize orders, files, production flow, and finances in one place. Boost your print shop's productivity with automation and total control.",
+    "keywords": "print shop software, print management system, ERP for print shops, print order tracking, print production management, visual communication software, printing business management, print automation, custom printing software, print inventory control, CRM for printers, print job management, print workflow software, wide format printing management, SaaS for print shops, printing industry technology, print order organization, print production tracking, operational efficiency for printers",
+    "ogTitle": "Pryntio — Manage your Print Shop in one place",
+    "ogDescription": "Organize orders, production, and customers with the specialized platform for print shops and visual communication."
+  },
+  "Navbar": {
+    "platform": "Platform",
+    "howItWorks": "How it Works",
+    "pricing": "Pricing",
+    "joinList": "Join the list",
+    "guaranteeSpot": "Secure your spot",
+    "openMenu": "Open menu"
+  },
+  "Hero": {
+    "badge": "Specialized platform for print shops",
+    "title": "Organize orders, production, and customers in {highlight}",
+    "highlight": "one place.",
+    "description": "Pryntio is the platform made for print shops and custom printing companies to manage orders, products, and production flow with clarity and professionalism.",
+    "ctaPrimary": "Join Waitlist",
+    "ctaSecondary": "See How It Works",
+    "features": [
+      "Made for the printing market",
+      "Simplified flow",
+      "Professional operation"
+    ]
+  },
+  "Problem": {
+    "badge": "The problem",
+    "title": "The printing market still operates in chaos",
+    "description": "Most print shops manage everything based on improvisation. This costs time, money, and customers.",
+    "items": [
+      {
+        "title": "Orders via WhatsApp",
+        "description": "Orders arrive via message, Instagram, and email without any structure or tracking."
+      },
+      {
+        "title": "Lost files",
+        "description": "Art sent via link, WeTransfer, or USB drive without organization by order or customer."
+      },
+      {
+        "title": "Confusing production",
+        "description": "No clarity on which orders are in which stage, causing rework and delays."
+      },
+      {
+        "title": "Finance in the dark",
+        "description": "Values, payments, and delinquency controlled in spreadsheets or by memory."
+      },
+      {
+        "title": "Scattered information",
+        "description": "Customer data spread across notes, notebooks, emails, and message groups."
+      },
+      {
+        "title": "Missed deadlines",
+        "description": "Without a vision of the deadline per order, the print shop misses delivery and damages the customer relationship."
+      }
+    ]
+  },
+  "Solution": {
+    "badge": "The solution",
+    "title": "Pryntio organizes what really moves your print shop: {highlight}",
+    "highlight": "the order.",
+    "description": "Each order centralizes all information: the customer, the product, the files, the production stages, and the payments. All in one place, accessible by any device.",
+    "pillars": {
+      "client": "Customer",
+      "product": "Product",
+      "files": "Files",
+      "production": "Production",
+      "payment": "Payment"
+    },
+    "productionFlow": "Production flow",
+    "flowSteps": ["Order", "Files", "Production", "Delivery"],
+    "statusLabels": {
+      "received": "Order received",
+      "approved": "Art approved",
+      "inProduction": "In production",
+      "delivered": "Delivered"
+    }
+  },
+  "Footer": {
+    "brandDescription": "The operational platform specialized for the printing market.",
+    "groups": {
+      "Product": "Product",
+      "Company": "Company",
+      "Resources": "Resources",
+      "Legal": "Legal"
+    },
+    "links": {
+      "platform": "Platform",
+      "howItWorks": "How it Works",
+      "forPrintShops": "For Print Shops",
+      "pricing": "Pricing",
+      "about": "About us",
+      "blog": "Blog",
+      "contact": "Contact",
+      "help": "Help Center",
+      "waitlist": "Waitlist",
+      "terms": "Terms of Use",
+      "privacy": "Privacy"
+    },
+    "copyright": "All rights reserved.",
+    "madeFor": "Made for print shops and visual communication companies."
+  },
+  "LanguageSwitcher": {
+    "switch": "Switch language"
+  }
+}

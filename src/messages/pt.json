@@ -1,0 +1,109 @@
+{
+  "Metadata": {
+    "title": "Pryntio — Sistema de Gestão para Gráficas e Comunicação Visual",
+    "description": "O Pryntio é o software de gestão definitivo para gráficas. Organize pedidos, arquivos, fluxo de produção e financeiro em um só lugar. Aumente a produtividade da sua gráfica com automação e controle total.",
+    "keywords": "software para gráfica, sistema de gestão gráfica, ERP para gráficas, controle de pedidos gráfica, gestão de produção gráfica, comunicação visual, gerenciamento de impressão, automação gráfica, software de impressão personalizada, controle de estoque gráfica, CRM para gráficas, ordens de serviço gráfica, fluxo de trabalho gráfico, sistema para birô de impressão, gestão de grandes formatos, software saas para gráficas, tecnologia para mercado gráfico, organização de pedidos de impressão, rastreamento de produção gráfica, eficiência operacional gráfica",
+    "ogTitle": "Pryntio — Gerencie sua Gráfica em um só lugar",
+    "ogDescription": "Organize pedidos, produção e clientes com a plataforma especializada para gráficas e comunicação visual."
+  },
+  "Navbar": {
+    "platform": "Plataforma",
+    "howItWorks": "Como Funciona",
+    "pricing": "Preços",
+    "joinList": "Entrar na lista",
+    "guaranteeSpot": "Garantir vaga",
+    "openMenu": "Abrir menu"
+  },
+  "Hero": {
+    "badge": "Plataforma especializada para gráficas",
+    "title": "Organize pedidos, produção e clientes em {highlight}",
+    "highlight": "um só lugar.",
+    "description": "Pryntio é a plataforma feita para gráficas e empresas de impressão personalizada gerenciarem pedidos, produtos e fluxo de produção com clareza e profissionalismo.",
+    "ctaPrimary": "Entrar na Lista de Espera",
+    "ctaSecondary": "Ver Como Funciona",
+    "features": [
+      "Feito para o mercado gráfico",
+      "Fluxo simplificado",
+      "Operação profissional"
+    ]
+  },
+  "Problem": {
+    "badge": "O problema",
+    "title": "O mercado gráfico ainda opera no caos",
+    "description": "A maioria das gráficas controla tudo na base do improviso. Isso custa tempo, dinheiro e clientes.",
+    "items": [
+      {
+        "title": "Pedidos pelo WhatsApp",
+        "description": "Pedidos chegam por mensagem, Instagram e e-mail sem nenhuma estrutura ou rastreamento."
+      },
+      {
+        "title": "Arquivos perdidos",
+        "description": "Arte enviada por link, WeTransfer ou pen drive sem organização por pedido ou cliente."
+      },
+      {
+        "title": "Produção confusa",
+        "description": "Sem clareza sobre quais pedidos estão em que etapa, causando retrabalho e atrasos."
+      },
+      {
+        "title": "Financeiro no escuro",
+        "description": "Valores, pagamentos e inadimplência controlados em planilhas ou de cabeça."
+      },
+      {
+        "title": "Informação dispersa",
+        "description": "Dados do cliente espalhados entre anotações, cadernos, e-mails e grupos de mensagem."
+      },
+      {
+        "title": "Prazos perdidos",
+        "description": "Sem visão de prazo por pedido, a gráfica perde entrega e prejudica o relacionamento com o cliente."
+      }
+    ]
+  },
+  "Solution": {
+    "badge": "A solução",
+    "title": "Pryntio organiza o que realmente move sua gráfica: {highlight}",
+    "highlight": "o pedido.",
+    "description": "Cada pedido centraliza todas as informações: o cliente, o produto, os arquivos, as etapas de produção e os pagamentos. Tudo em um só lugar, acessível por qualquer dispositivo.",
+    "pillars": {
+      "client": "Cliente",
+      "product": "Produto",
+      "files": "Arquivos",
+      "production": "Produção",
+      "payment": "Pagamento"
+    },
+    "productionFlow": "Fluxo de produção",
+    "flowSteps": ["Pedido", "Arquivos", "Produção", "Entrega"],
+    "statusLabels": {
+      "received": "Pedido recebido",
+      "approved": "Arte aprovada",
+      "inProduction": "Em produção",
+      "delivered": "Entregue"
+    }
+  },
+  "Footer": {
+    "brandDescription": "A plataforma operacional especializada para o mercado gráfico.",
+    "groups": {
+      "Product": "Produto",
+      "Company": "Empresa",
+      "Resources": "Recursos",
+      "Legal": "Legal"
+    },
+    "links": {
+      "platform": "Plataforma",
+      "howItWorks": "Como Funciona",
+      "forPrintShops": "Para Gráficas",
+      "pricing": "Preços",
+      "about": "Sobre nós",
+      "blog": "Blog",
+      "contact": "Contato",
+      "help": "Central de Ajuda",
+      "waitlist": "Lista de espera",
+      "terms": "Termos de Uso",
+      "privacy": "Privacidade"
+    },
+    "copyright": "Todos os direitos reservados.",
+    "madeFor": "Feito para gráficas e empresas de comunicação visual."
+  },
+  "LanguageSwitcher": {
+    "switch": "Mudar idioma"
+  }
+}

@@ -3,8 +3,9 @@
 import { PageLayout } from "@/components/page-layout"
 import { PageHeader } from "@/components/page-header"
 import { Button } from "@/components/ui/button"
-import { Mail, MessageSquare, Clock } from "lucide-react"
+import { Mail, MessageSquare, Clock, Loader2 } from "lucide-react"
 import { useState } from "react"
+import { toast } from "sonner"
 
 const canais = [
   {
@@ -32,10 +33,42 @@ const canais = [
 
 export default function ContatoPage() {
   const [enviado, setEnviado] = useState(false)
+  const [loading, setLoading] = useState(false)
 
-  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
-    setEnviado(true)
+    setLoading(true)
+
+    const formData = new FormData(e.currentTarget)
+    const data = {
+      name: formData.get("name"),
+      email: formData.get("email"),
+      subject: formData.get("subject"),
+      message: formData.get("message"),
+    }
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(data),
+      })
+
+      if (response.ok) {
+        setEnviado(true)
+        toast.success("Mensagem enviada com sucesso!")
+      } else {
+        const errorData = await response.json()
+        toast.error(errorData.error || "Erro ao enviar mensagem.")
+      }
+    } catch (error) {
+      console.error("Erro ao enviar contato:", error)
+      toast.error("Ocorreu um erro ao enviar sua mensagem.")
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (
@@ -63,6 +96,9 @@ export default function ContatoPage() {
                 </div>
                 <h3 className="font-bold text-foreground text-lg">Mensagem enviada!</h3>
                 <p className="text-muted-foreground text-sm">Receberemos seu contato e retornaremos em breve.</p>
+                <Button variant="outline" onClick={() => setEnviado(false)} className="mt-4">
+                  Enviar outra mensagem
+                </Button>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="flex flex-col gap-4">
@@ -70,6 +106,7 @@ export default function ContatoPage() {
                   <div className="flex flex-col gap-1.5">
                     <label className="text-sm font-medium text-foreground">Nome</label>
                     <input
+                      name="name"
                       type="text"
                       placeholder="Seu nome"
                       required
@@ -79,6 +116,7 @@ export default function ContatoPage() {
                   <div className="flex flex-col gap-1.5">
                     <label className="text-sm font-medium text-foreground">E-mail</label>
                     <input
+                      name="email"
                       type="email"
                       placeholder="seu@email.com.br"
                       required
@@ -87,16 +125,9 @@ export default function ContatoPage() {
                   </div>
                 </div>
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-sm font-medium text-foreground">Nome da gráfica / empresa</label>
-                  <input
-                    type="text"
-                    placeholder="Ex: Gráfica Exemplo Ltda"
-                    className="px-4 py-3 rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary text-sm font-sans"
-                  />
-                </div>
-                <div className="flex flex-col gap-1.5">
                   <label className="text-sm font-medium text-foreground">Assunto</label>
                   <select
+                    name="subject"
                     className="px-4 py-3 rounded-xl border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary text-sm font-sans"
                     required
                   >
@@ -111,14 +142,26 @@ export default function ContatoPage() {
                 <div className="flex flex-col gap-1.5">
                   <label className="text-sm font-medium text-foreground">Mensagem</label>
                   <textarea
+                    name="message"
                     placeholder="Descreva sua dúvida ou mensagem..."
                     rows={5}
                     required
                     className="px-4 py-3 rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary text-sm font-sans resize-none"
                   />
                 </div>
-                <Button type="submit" className="bg-primary text-primary-foreground hover:bg-primary/90 font-semibold rounded-xl py-3">
-                  Enviar mensagem
+                <Button 
+                  type="submit" 
+                  disabled={loading}
+                  className="bg-primary text-primary-foreground hover:bg-primary/90 font-semibold rounded-xl py-3"
+                >
+                  {loading ? (
+                    <>
+                      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                      Enviando...
+                    </>
+                  ) : (
+                    "Enviar mensagem"
+                  )}
                 </Button>
               </form>
             )}

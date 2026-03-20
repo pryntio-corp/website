@@ -1,29 +1,44 @@
 import Image from "next/image"
-import Link from "next/link"
-
-const footerLinks = {
-  Produto: [
-    { label: "Plataforma", href: "/#plataforma" },
-    { label: "Como Funciona", href: "/#como-funciona" },
-    { label: "Para Gráficas", href: "/#para-graficas" },
-    { label: "Preços", href: "/precos" },
-  ],
-  Empresa: [
-    { label: "Sobre nós", href: "/sobre" },
-    { label: "Blog", href: "/blog" },
-    { label: "Contato", href: "/contato" },
-  ],
-  Recursos: [
-    { label: "Central de Ajuda", href: "/ajuda" },
-    { label: "Lista de espera", href: "/precos" },
-  ],
-  Legal: [
-    { label: "Termos de Uso", href: "/termos" },
-    { label: "Privacidade", href: "/privacidade" },
-  ],
-}
+import { Link } from "@/i18n/routing"
+import { useTranslations } from "next-intl"
 
 export function Footer() {
+  const t = useTranslations("Footer")
+
+  const footerGroups = [
+    {
+      title: t("groups.Product"),
+      links: [
+        { label: t("links.platform"), href: "/#plataforma" },
+        { label: t("links.howItWorks"), href: "/#como-funciona" },
+        { label: t("links.forPrintShops"), href: "/#para-graficas" },
+        { label: t("links.pricing"), href: "/precos" },
+      ],
+    },
+    {
+      title: t("groups.Company"),
+      links: [
+        { label: t("links.about"), href: "/sobre" },
+        { label: t("links.blog"), href: "/blog" },
+        { label: t("links.contact"), href: "/contato" },
+      ],
+    },
+    {
+      title: t("groups.Resources"),
+      links: [
+        { label: t("links.help"), href: "/ajuda" },
+        { label: t("links.waitlist"), href: "/precos" },
+      ],
+    },
+    {
+      title: t("groups.Legal"),
+      links: [
+        { label: t("links.terms"), href: "/termos" },
+        { label: t("links.privacy"), href: "/privacidade" },
+      ],
+    },
+  ]
+
   return (
     <footer className="bg-surface border-t border-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
@@ -38,16 +53,16 @@ export function Footer() {
               className="w-[80%] h-11 rounded-lg flex items-center justify-center"
             />
             <p className="text-sm text-muted-foreground leading-relaxed max-w-[200px]">
-              A plataforma operacional especializada para o mercado gráfico.
+              {t("brandDescription")}
             </p>
           </div>
 
           {/* Links */}
-          {Object.entries(footerLinks).map(([group, links]) => (
-            <div key={group} className="flex flex-col gap-3">
-              <p className="text-xs font-semibold text-foreground/60 uppercase tracking-widest">{group}</p>
+          {footerGroups.map((group) => (
+            <div key={group.title} className="flex flex-col gap-3">
+              <p className="text-xs font-semibold text-foreground/60 uppercase tracking-widest">{group.title}</p>
               <ul className="flex flex-col gap-2">
-                {links.map(({ label, href }) => (
+                {group.links.map(({ label, href }) => (
                   <li key={label}>
                     <Link
                       href={href}
@@ -64,10 +79,10 @@ export function Footer() {
 
         <div className="mt-12 pt-6 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-3">
           <p className="text-xs text-muted-foreground">
-            &copy; {new Date().getFullYear()} Pryntio. Todos os direitos reservados.
+            &copy; {new Date().getFullYear()} Pryntio. {t("copyright")}
           </p>
           <p className="text-xs text-muted-foreground">
-            Feito para gráficas e empresas de comunicação visual.
+            {t("madeFor")}
           </p>
         </div>
       </div>

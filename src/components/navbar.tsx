@@ -4,18 +4,21 @@ import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { Menu, X } from "lucide-react"
 import Image from "next/image"
-import Link from "next/link"
+import { Link } from "@/i18n/routing"
 import { useEffect, useState } from "react"
-
-const navLinks = [
-  { label: "Plataforma", href: "/#plataforma" },
-  { label: "Como Funciona", href: "/#como-funciona" },
-  { label: "Preços", href: "/precos" },
-]
+import { useTranslations } from "next-intl"
+import { LanguageSwitcher } from "@/components/language-switcher"
 
 export function Navbar() {
+  const t = useTranslations("Navbar")
   const [isOpen, setIsOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+
+  const navLinks = [
+    { label: t("platform"), href: "/#plataforma" },
+    { label: t("howItWorks"), href: "/#como-funciona" },
+    { label: t("pricing"), href: "/precos" },
+  ]
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 12)
@@ -60,25 +63,29 @@ export function Navbar() {
 
           {/* Desktop actions */}
           <div className="hidden md:flex items-center gap-3">
+            <LanguageSwitcher />
             <Link
               href="/precos"
               className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
             >
-              Entrar na lista
+              {t("joinList")}
             </Link>
             <Button size="sm" className="bg-primary text-primary-foreground hover:bg-primary/90 font-medium px-4" asChild>
-              <Link href="/precos">Garantir vaga</Link>
+              <Link href="/precos">{t("guaranteeSpot")}</Link>
             </Button>
           </div>
 
           {/* Mobile toggle */}
-          <button
-            className="md:hidden p-2 rounded-lg hover:bg-accent transition-colors"
-            onClick={() => setIsOpen(!isOpen)}
-            aria-label="Abrir menu"
-          >
-            {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
+          <div className="md:hidden flex items-center gap-2">
+            <LanguageSwitcher />
+            <button
+              className="p-2 rounded-lg hover:bg-accent transition-colors"
+              onClick={() => setIsOpen(!isOpen)}
+              aria-label={t("openMenu")}
+            >
+              {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
+          </div>
         </div>
       </div>
 
@@ -96,11 +103,11 @@ export function Navbar() {
             </Link>
           ))}
           <div className="pt-3 flex flex-col gap-2 border-t border-border mt-2">
-            <Link href="/precos" className="text-sm font-medium text-muted-foreground px-4 py-2">
-              Entrar na lista
+            <Link href="/precos" className="text-sm font-medium text-muted-foreground px-4 py-2" onClick={() => setIsOpen(false)}>
+              {t("joinList")}
             </Link>
-            <Button className="bg-primary text-primary-foreground hover:bg-primary/90 font-medium w-full" asChild>
-              <Link href="/precos">Garantir vaga</Link>
+            <Button className="w-full justify-center" asChild onClick={() => setIsOpen(false)}>
+              <Link href="/precos">{t("guaranteeSpot")}</Link>
             </Button>
           </div>
         </div>
